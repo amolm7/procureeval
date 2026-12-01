@@ -30,9 +30,13 @@ a founder (Rujul Zaparde, CEO, or Lu Cheng, CTO).
    blocked vendors, required approvals) and routes it to **approve /
    escalate / reject**. The current extractor is a deterministic rule-based
    baseline (regex over the document text) so the eval harness runs with
-   **no API key**. The LLM agent stage (Claude, via the Builder Club
-   credits) slots into `procureeval/agent.py` behind the same interface —
-   see Roadmap. The router's rules are R1–R12 (see `data/policy.json`).
+   **no API key**. The LLM agent stage (Claude Sonnet 5.5, via the Builder
+   Club credits) lives in `procureeval/agent.py` behind the same interface
+   — run it with `python -m procureeval.evaluate --agent llm` once
+   `ANTHROPIC_API_KEY` is set, or `--agent compare` for a head-to-head
+   table. It is verified end-to-end with a mock client
+   (`tests/test_agent.py`); no live API calls have been made yet. The
+   router's rules are R1–R12 (see `data/policy.json`).
 3. **Eval suite** — `python -m procureeval.evaluate` scores, against ground
    truth: term-extraction accuracy, policy-violation catch rate, hallucination
    rate (claims not present in the documents), and approval-routing
@@ -49,9 +53,14 @@ a founder (Rujul Zaparde, CEO, or Lu Cheng, CTO).
 
 ```bash
 cd procureeval
-python -m procureeval.evaluate            # full eval, 30 cases
+python -m procureeval.evaluate            # full eval, 30 cases (baseline)
 python -m procureeval.evaluate --trace REQ-029
-python -m unittest discover -s tests -v   # 19 router + extractor tests
+python -m unittest discover -s tests -v   # 34 tests (router, extractor, agent)
+
+# LLM agent stage (needs ANTHROPIC_API_KEY set; see agent.py)
+export ANTHROPIC_API_KEY=sk-ant-...
+python -m procureeval.evaluate --agent llm       # LLM extractor only
+python -m procureeval.evaluate --agent compare   # baseline vs LLM, side by side
 
 # Web UI (FastAPI + uvicorn live in the project .venv)
 .venv/bin/uvicorn procureeval.app:app --reload
@@ -81,8 +90,13 @@ API: `GET /api/cases`, `GET /api/cases/{id}`, `GET /api/policy`,
 
 - [x] Expand dataset from 12 to ~30 cases, with messier free-text contracts
       and invoices (typos, conflicting amounts, net-terms buried in prose).
-- [ ] LLM agent stage in `procureeval/agent.py` (Claude tool calling),
-      same `extract()` / `route()` interface, scored head-to-head vs. baseline.
+- [x] LLM agent stage in `procureeval/agent.py` (Claude, Sonnet 5.5 by
+      default, overridable via `ANTHROPIC_MODEL`), same `extract()` /
+      `route()` interface, scored head-to-head vs. baseline via
+      `python -m procureeval.evaluate --agent {llm,compare}`. Built
+      Dec 1, 2026; **pending an API key** — no live calls made yet, the
+      agent is verified end-to-end with a mock client in
+      `tests/test_agent.py`. Set `ANTHROPIC_API_KEY` to run it for real.
 - [x] FastAPI + simple web UI: browse requests, answers, scores, traces.
 - [ ] GitHub repo `amolm7/procureeval` — needs Amol's one-time `gh auth login`;
       `gh` is installed on this machine but not logged in (checked Dec 1).

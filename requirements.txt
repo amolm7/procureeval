@@ -1,0 +1,4 @@
+# Core eval is stdlib-only. These are for the web UI and the LLM agent stage.
+fastapi==0.165.0
+uvicorn==0.55.0
+anthropic==2.16.0
