@@ -34,8 +34,11 @@ a founder (Rujul Zaparde, CEO, or Lu Cheng, CTO).
    Club credits) lives in `procureeval/agent.py` behind the same interface
    — run it with `python -m procureeval.evaluate --agent llm` once
    `ANTHROPIC_API_KEY` is set, or `--agent compare` for a head-to-head
-   table. It is verified end-to-end with a mock client
-   (`tests/test_agent.py`); no live API calls have been made yet. The
+   table. First live run Dec 1, 2026 (30 cases, Sonnet 5.5): extraction
+   100.0% (baseline 98.3%), violation catch 94.4% (same), hallucination
+   0.0% (same), routing 96.7% (same) — the LLM fixes the known baseline
+   failure REQ-029 ("lapsed in February" → escalate) but misses REQ-018,
+   where finding the vendor in prose flips the route to approve. The
    router's rules are R1–R12 (see `data/policy.json`).
 3. **Eval suite** — `python -m procureeval.evaluate` scores, against ground
    truth: term-extraction accuracy, policy-violation catch rate, hallucination
@@ -94,9 +97,9 @@ API: `GET /api/cases`, `GET /api/cases/{id}`, `GET /api/policy`,
       default, overridable via `ANTHROPIC_MODEL`), same `extract()` /
       `route()` interface, scored head-to-head vs. baseline via
       `python -m procureeval.evaluate --agent {llm,compare}`. Built
-      Dec 1, 2026; **pending an API key** — no live calls made yet, the
-      agent is verified end-to-end with a mock client in
-      `tests/test_agent.py`. Set `ANTHROPIC_API_KEY` to run it for real.
+      Dec 1, 2026 and run live the same day: extraction 100.0% vs.
+      baseline 98.3%, routing tied 96.7% (LLM fixes REQ-029, misses
+      REQ-018). Set `ANTHROPIC_API_KEY` to run it.
 - [x] FastAPI + simple web UI: browse requests, answers, scores, traces.
 - [ ] GitHub repo `amolm7/procureeval` — needs Amol's one-time `gh auth login`;
       `gh` is installed on this machine but not logged in (checked Dec 1).
