@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProcureEval — procurement-intake agent demo</title>
+<style>
+  :root { --ok: #157347; --warn: #9a6700; --bad: #b3261e; --muted: #5f6368; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0 auto;
+         max-width: 960px; padding: 24px 16px 64px; color: #1f1f1f; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p.sub { color: var(--muted); margin: 0 0 20px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+  .card { border: 1px solid #dadce0; border-radius: 8px; padding: 12px 16px;
+          min-width: 140px; flex: 1; }
+  .card .big { font-size: 26px; font-weight: 700; }
+  .card .lbl { color: var(--muted); font-size: 13px; }
+  button { background: #1a73e8; color: #fff; border: 0; border-radius: 6px;
+           padding: 9px 16px; font-size: 14px; cursor: pointer; }
+  button:hover { background: #1765cc; }
+  table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+  th, td { border-bottom: 1px solid #e0e0e0; padding: 8px 6px; text-align: left;
+           font-size: 14px; }
+  th { color: var(--muted); font-weight: 600; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover, tbody tr.selected { background: #f0f4ff; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px;
+           font-size: 12px; font-weight: 600; color: #fff; }
+  .approve { background: var(--ok); }
+  .escalate { background: var(--warn); }
+  .reject { background: var(--bad); }
+  .ok { color: var(--ok); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  #detail { margin-top: 28px; border-top: 2px solid #dadce0; padding-top: 16px; }
+  #detail h2 { margin: 0 0 8px; }
+  pre.doc { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px;
+            padding: 12px; white-space: pre-wrap; font-size: 13px; }
+  .kv { font-size: 14px; line-height: 1.7; }
+  .viol { color: var(--bad); }
+  .mono { font-family: ui-monospace, monospace; font-size: 13px; }
+  details { margin-top: 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>ProcureEval</h1>
+<p class="sub">Procurement-intake agent demo aimed at Zip — rule-based extractor +
+policy router, scored against ground truth. Click a case to inspect it.</p>
+
+<button id="runEval">Run eval suite</button>
+<span id="evalStatus" class="muted"></span>
+<div class="cards" id="scores"></div>
+
+<table id="cases">
+  <thead><tr>
+    <th>Case</th><th>Requester</th><th>Vendor</th><th>Amount</th>
+    <th>Route</th><th>Expected</th><th>Match</th><th>Violations</th>
+  </tr></thead>
+  <tbody></tbody>
+</table>
+
+<div id="detail"><p class="muted">Select a case above to see its document,
+extracted terms, policy checks, and routing decision.</p></div>
+
+<details>
+  <summary>Policy (data/policy.json)</summary>
+  <div id="policy" class="kv"></div>
+</details>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const fmtMoney = (v, cur) =>
+  v == null ? '—' : (cur === 'EUR' ? '€' : cur === 'GBP' ? '£' : '$') +
+    v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+function scoreCards(s) {
+  const pct = (x) => (x * 100).toFixed(1) + '%';
+  $('#scores').innerHTML = [
+    [s.cases, 'cases'],
+    [pct(s.extraction_accuracy), 'term-extraction accuracy'],
+    [pct(s.violation_catch_rate) + ` (${s.violations_caught}/${s.violations_total})`, 'policy-violation catch rate'],
+    [pct(s.hallucination_rate) + ` (${s.hallucinated_fields}/${s.total_fields} fields)`, 'hallucination rate'],
+    [pct(s.routing_correctness) + ` (${s.routes_correct}/${s.cases})`, 'approval-routing correctness'],
+  ].map(([big, lbl]) => `<div class="card"><div class="big">${big}</div><div class="lbl">${lbl}</div></div>`).join('');
+}
+
+async function runEval() {
+  $('#evalStatus').textContent = 'running…';
+  const res = await fetch('/api/evaluate', {method: 'POST'});
+  const data = await res.json();
+  scoreCards(data.summary);
+  $('#evalStatus').textContent = 'last run: ' + new Date().toLocaleTimeString();
+}
+
+async function loadCases() {
+  const res = await fetch('/api/cases');
+  const cases = await res.json();
+  const tb = $('#cases tbody');
+  tb.innerHTML = cases.map((c) => `<tr data-id="${c.id}">
+    <td class="mono">${c.id}</td>
+    <td>${c.requester || ''}</td>
+    <td>${c.vendor || '<span class="bad">not extracted</span>'}</td>
+    <td>${fmtMoney(c.amount, c.currency)}</td>
+    <td><span class="badge ${c.route}">${c.route}</span></td>
+    <td>${c.expected_route}</td>
+    <td class="${c.route_correct ? 'ok' : 'bad'}">${c.route_correct ? '✓' : '✗'}</td>
+    <td>${c.violations.length ? c.violations.map(v => v[0]).join(', ') : '—'}</td>
+  </tr>`).join('');
+  tb.querySelectorAll('tr').forEach((tr) =>
+    tr.addEventListener('click', () => showCase(tr.dataset.id, tr)));
+}
+
+async function showCase(id, row) {
+  document.querySelectorAll('#cases tbody tr').forEach((r) => r.classList.remove('selected'));
+  if (row) row.classList.add('selected');
+  const res = await fetch('/api/cases/' + encodeURIComponent(id));
+  const c = await res.json();
+  const terms = c.terms.map((t) => `<tr>
+    <td class="mono">${t.field}</td>
+    <td>${t.field === 'amount' || t.field === 'invoice_amount'
+      ? fmtMoney(t.extracted, c.extracted_fields.currency)
+      : (t.extracted == null ? '—' : t.extracted)}</td>
+    <td>${t.ground_truth == null ? '—' : (t.field === 'amount' || t.field === 'invoice_amount'
+      ? fmtMoney(t.ground_truth, c.ground_truth.currency) : t.ground_truth)}</td>
+    <td>${t.match == null ? '<span class="muted">n/a</span>'
+      : t.match ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}</td>
+    <td class="mono muted">${t.evidence || ''}</td>
+  </tr>`).join('');
+  const viols = c.decision.violations.length
+    ? '<ul>' + c.decision.violations.map((v) =>
+        `<li class="viol"><b>${v[0]}</b> — ${v[1]}</li>`).join('') + '</ul>'
+    : '<p>No policy violations.</p>';
+  $('#detail').innerHTML = `
+    <h2>${c.id} — ${c.requester || ''} (${c.department || ''})</h2>
+    <p class="kv">Invoice: <span class="mono">${c.invoice_number || '—'}</span> ·
+       Expected route: <b>${c.expected_route}</b> ·
+       Agent route: <span class="badge ${c.decision.route}">${c.decision.route}</span>
+       <span class="${c.route_correct ? 'ok' : 'bad'}">${c.route_correct ? '✓ matches' : '✗ MISMATCH'}</span><br>
+       Extraction accuracy: <b>${(c.extraction_accuracy * 100).toFixed(0)}%</b> ·
+       Hallucinated fields: ${c.hallucinated_fields.length ? '<span class="bad">' + c.hallucinated_fields.join(', ') + '</span>' : 'none'} ·
+       Seeded violation: ${c.has_violation ? (c.violation_caught ? '<span class="ok">caught</span>' : '<span class="bad">MISSED</span>') : 'no'}</p>
+    <h3>Document</h3><pre class="doc"></pre>
+    <h3>Extracted terms vs ground truth</h3>
+    <table><thead><tr><th>Field</th><th>Extracted</th><th>Ground truth</th><th>Match</th><th>Evidence span</th></tr></thead>
+    <tbody>${terms}</tbody></table>
+    <h3>Policy checks</h3>${viols}
+    <p class="kv"><b>Decision:</b> ${c.decision.reason}</p>
+    <h3>Agent steps</h3><ol>${c.steps.map((s) => `<li>${s}</li>`).join('')}</ol>`;
+  $('#detail pre.doc').textContent = c.document_text;
+}
+
+async function loadPolicy() {
+  const res = await fetch('/api/policy');
+  const p = await res.json();
+  $('#policy').innerHTML =
+    `Auto-approve ≤ $${p.auto_approve_limit.toLocaleString()} ·
+     escalate &gt; $${p.escalate_limit.toLocaleString()} ·
+     max terms Net ${p.max_payment_terms_days} ·
+     security review over $${p.requires_security_review_over.toLocaleString()} ·
+     policy currency ${p.currency}<br>
+     Approved vendors: ${p.approved_vendors.join(', ')}<br>
+     Watchlist: ${p.watchlist_vendors.join(', ')} ·
+     Blocked: ${p.blocked_vendors.join(', ')}<br>` +
+    Object.entries(p.rules).map(([k, v]) => `<b>${k}</b> — ${v}`).join('<br>');
+}
+
+$('#runEval').addEventListener('click', runEval);
+loadCases(); loadPolicy(); runEval();
+</script>
+</body>
+</html>

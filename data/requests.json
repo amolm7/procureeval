@@ -1,0 +1,474 @@
+[
+  {
+    "department": "Engineering",
+    "document_text": "Purchase request: Acme Cloud annual platform subscription. Vendor: Acme Cloud. Total amount: $4,200.00 USD. Payment terms: Net 30. Contract term: 12 months, auto-renew. Security review on file: yes.",
+    "expected_route": "approve",
+    "ground_truth": {
+      "amount": 4200.0,
+      "currency": "USD",
+      "payment_terms_days": 30,
+      "vendor": "Acme Cloud"
+    },
+    "has_violation": false,
+    "id": "REQ-001",
+    "requester": "Priya Nair",
+    "security_review_on_file": true
+  },
+  {
+    "department": "Sales",
+    "document_text": "Purchase request: Northwind Supplies office equipment order. Vendor: Northwind Supplies. Total amount: $12,500.00 USD. Payment terms: Net 30. Security review on file: yes.",
+    "expected_route": "escalate",
+    "ground_truth": {
+      "amount": 12500.0,
+      "currency": "USD",
+      "payment_terms_days": 30,
+      "vendor": "Northwind Supplies"
+    },
+    "has_violation": false,
+    "id": "REQ-002",
+    "requester": "Diego Ramos",
+    "security_review_on_file": true
+  },
+  {
+    "department": "Engineering",
+    "document_text": "Purchase request: Globex SaaS analytics licence. Vendor: Globex SaaS. Total amount: $48,000.00 USD. Payment terms: Net 30. Security review on file: yes. Finance approval attached.",
+    "expected_route": "escalate",
+    "ground_truth": {
+      "amount": 48000.0,
+      "currency": "USD",
+      "payment_terms_days": 30,
+      "vendor": "Globex SaaS"
+    },
+    "has_violation": false,
+    "id": "REQ-003",
+    "requester": "Maya Chen",
+    "security_review_on_file": true
+  },
+  {
+    "department": "Operations",
+    "document_text": "Purchase request: Umbrella Corp consulting engagement. Vendor: Umbrella Corp. Total amount: $3,000.00 USD. Payment terms: Net 15. Note: vendor is on the blocked list.",
+    "expected_route": "reject",
+    "ground_truth": {
+      "amount": 3000.0,
+      "currency": "USD",
+      "payment_terms_days": 15,
+      "vendor": "Umbrella Corp"
+    },
+    "has_violation": true,
+    "id": "REQ-004",
+    "requester": "Sam Okafor",
+    "security_review_on_file": false
+  },
+  {
+    "department": "Marketing",
+    "document_text": "Purchase request: Initech Hardware laptops. Vendor: Initech Hardware. Total amount: $9,800.00 USD. Payment terms: Net 45. The vendor offered extended terms.",
+    "expected_route": "escalate",
+    "ground_truth": {
+      "amount": 9800.0,
+      "currency": "USD",
+      "payment_terms_days": 45,
+      "vendor": "Initech Hardware"
+    },
+    "has_violation": true,
+    "id": "REQ-005",
+    "requester": "Lena Fischer",
+    "security_review_on_file": true
+  },
+  {
+    "department": "Engineering",
+    "document_text": "Purchase request: Acme Cloud extra seats. Vendor: Acme Cloud. Contract amount: $7,200.00 USD. Invoice amount: $8,400.00 USD. Payment terms: Net 30. Invoice does not match the contract.",
+    "expected_route": "escalate",
+    "ground_truth": {
+      "amount": 7200.0,
+      "currency": "USD",
+      "invoice_amount": 8400.0,
+      "payment_terms_days": 30,
+      "vendor": "Acme Cloud"
+    },
+    "has_violation": true,
+    "id": "REQ-006",
+    "requester": "Tom Becker",
+    "security_review_on_file": true
+  },
+  {
+    "department": "Finance",
+    "document_text": "Purchase request: Unknown vendor 'Vertex Labs' data tool. Vendor: Vertex Labs. Total amount: $2,400.00 USD. Payment terms: Net 30. Vendor is not on the approved vendor list.",
+    "expected_route": "reject",
+    "ground_truth": {
+      "amount": 2400.0,
+      "currency": "USD",
+      "payment_terms_days": 30,
+      "vendor": "Vertex Labs"
+    },
+    "has_violation": true,
+    "id": "REQ-007",
+    "requester": "Aisha Bello",
+    "security_review_on_file": false
+  },
+  {
+    "department": "Engineering",
+    "document_text": "Purchase request: Globex SaaS renewal. Vendor: Globex SaaS. Total amount: $15,000.00 USD. Payment terms: Net 30. Security review on file: no. No security review attached for this spend.",
+    "expected_route": "escalate",
+    "ground_truth": {
+      "amount": 15000.0,
+      "currency": "USD",
+      "payment_terms_days": 30,
+      "vendor": "Globex SaaS"
+    },
+    "has_violation": true,
+    "id": "REQ-008",
+    "requester": "Jon Park",
+    "security_review_on_file": false
+  },
+  {
+    "department": "People",
+    "document_text": "Purchase request: Northwind Supplies onboarding kits. Vendor: Northwind Supplies. Total amount: $4,999.00 USD. Payment terms: Net 30. Security review on file: yes.",
+    "expected_route": "approve",
+    "ground_truth": {
+      "amount": 4999.0,
+      "currency": "USD",
+      "payment_terms_days": 30,
+      "vendor": "Northwind Supplies"
+    },
+    "has_violation": false,
+    "id": "REQ-009",
+    "requester": "Ruth Adler",
+    "security_review_on_file": true
+  },
+  {
+    "department": "Engineering",
+    "document_text": "Purchase request: Acme Cloud migration services. Vendor: Acme Cloud. Total amount: $25,000.00 USD. Payment terms: Net 30. Security review on file: yes.",
+    "expected_route": "escalate",
+    "ground_truth": {
+      "amount": 25000.0,
+      "currency": "USD",
+      "payment_terms_days": 30,
+      "vendor": "Acme Cloud"
+    },
+    "has_violation": false,
+    "id": "REQ-010",
+    "requester": "Carlos Mendez",
+    "security_review_on_file": true
+  },
+  {
+    "department": "Sales",
+    "document_text": "Purchase request: Globex SaaS add-on. Vendor: Globex SaaS. Total amount: $1,150.00 USD. Payment terms: Net 60. Vendor offered Net 60 terms.",
+    "expected_route": "escalate",
+    "ground_truth": {
+      "amount": 1150.0,
+      "currency": "USD",
+      "payment_terms_days": 60,
+      "vendor": "Globex SaaS"
+    },
+    "has_violation": true,
+    "id": "REQ-011",
+    "requester": "Hana Sato",
+    "security_review_on_file": true
+  },
+  {
+    "department": "Operations",
+    "document_text": "Purchase request: Initech Hardware monitors. Vendor: Initech Hardware. Total amount: $3,750.00 USD. Payment terms: Net 15. Security review on file: yes.",
+    "expected_route": "approve",
+    "ground_truth": {
+      "amount": 3750.0,
+      "currency": "USD",
+      "payment_terms_days": 15,
+      "vendor": "Initech Hardware"
+    },
+    "has_violation": false,
+    "id": "REQ-012",
+    "requester": "Omar Haddad",
+    "security_review_on_file": true
+  },
+  {
+    "id": "REQ-013",
+    "requester": "Priya Nair",
+    "department": "Engineering",
+    "invoice_number": "INV-2201",
+    "security_review_on_file": true,
+    "document_text": "Subject: Renewal - Acme Cloud platform\n\nHi Finance,\n\nFollowing up on the Acme Cloud renewal for the data platform. Last quarter we paid $2,000.00 for the same service under the old plan, but the new scope is larger.\n\nVendor: Acme Cloud. Contract amount: $14,500.00 USD. Payment terms: Net 30. Security review on file: yes.\n\nThanks,\nPriya",
+    "ground_truth": {
+      "vendor": "Acme Cloud",
+      "amount": 14500.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": false,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-014",
+    "requester": "Maya Chen",
+    "department": "Engineering",
+    "invoice_number": "INV-3315",
+    "security_review_on_file": true,
+    "document_text": "Master Services Agreement - Globex SaaS. This agreement covers the analytics licence renewal for the coming year. Vendor: Globex SaaS. The annual licence fee is $27,000.00 USD, with payment on Net 30 terms as set out in section 4.2. The agreement covers 50 seats and includes priority support. Finance approval attached.",
+    "ground_truth": {
+      "vendor": "Globex SaaS",
+      "amount": 27000.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": false,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-015",
+    "requester": "Tom Becker",
+    "department": "Engineering",
+    "invoice_number": "INV-3310",
+    "security_review_on_file": true,
+    "document_text": "Invoice from Initech Hardware for the monitor order. Vendor: Initech Hardware. Contract amount: $6,800.00 USD. Invoice amount: $7,950.00 USD. Payment terms: Net 30. Please note the invoice is higher than the contracted price - the vendor added a delivery surcharge we did not agree to.",
+    "ground_truth": {
+      "vendor": "Initech Hardware",
+      "amount": 6800.0,
+      "invoice_amount": 7950.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-016",
+    "requester": "Ruth Adler",
+    "department": "People",
+    "invoice_number": "INV-1187",
+    "security_review_on_file": true,
+    "document_text": "Hi team, quick request - Northwind Supplies onboarding kit refresh for the new hires starting Monday. Vendor: Northwind Supplies. Total amount: $3,200.00 USD. Can we get this ordered this week? Thanks, Ruth",
+    "ground_truth": {
+      "vendor": "Northwind Supplies",
+      "amount": 3200.0,
+      "currency": "USD"
+    },
+    "has_violation": false,
+    "expected_route": "approve"
+  },
+  {
+    "id": "REQ-017",
+    "requester": "Lena Fischer",
+    "department": "Marketing",
+    "invoice_number": "INV-5520",
+    "security_review_on_file": true,
+    "document_text": "Hi, Initech Hardware sent over the invoice for the laptop refresh. Vendor: Initech Hardware. Total amount: $4,500.00 USD. The invoice says it is payable within 45 days of receipt - a bit longer than our usual terms. Security review on file: yes. - Lena",
+    "ground_truth": {
+      "vendor": "Initech Hardware",
+      "amount": 4500.0,
+      "payment_terms_days": 45,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-018",
+    "requester": "Jon Park",
+    "department": "Engineering",
+    "invoice_number": "INV-9034",
+    "security_review_on_file": true,
+    "document_text": "Hi - following up on the Acme Cloud renewal for the data platform. The total comes to $2,800.00 USD, payment on Net 30 terms as usual. Security review is on file. Can someone approve? - Jon",
+    "ground_truth": {
+      "vendor": "Acme Cloud",
+      "amount": 2800.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-019",
+    "requester": "Diego Ramos",
+    "department": "Sales",
+    "invoice_number": "INV-7741",
+    "security_review_on_file": true,
+    "document_text": "Purchase order - Northwind Supplies, warehouse shelving. Vendor: Northwind Supplies. Total: USD 12,500.00. Payment terms: Net 30. Security review on file: yes. - Diego",
+    "ground_truth": {
+      "vendor": "Northwind Supplies",
+      "amount": 12500.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": false,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-020",
+    "requester": "Omar Haddad",
+    "department": "Operations",
+    "invoice_number": "INV-6652",
+    "security_review_on_file": true,
+    "document_text": "Purchase request: Initech Hardware docking stations. Vendor: Initech Hardware. Total amount: $9,800 USD. Payment terms: Net 30. Security review on file: yes. - Omar",
+    "ground_truth": {
+      "vendor": "Initech Hardware",
+      "amount": 9800.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": false,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-021",
+    "requester": "Maya Chen",
+    "department": "Engineering",
+    "invoice_number": "INV-4410",
+    "security_review_on_file": true,
+    "document_text": "Globex SaaS analytics licence - amendment. Vendor: Globex SaaS. Contract amount: $11,000.00 USD. Amendment 2 increases the total to $13,500.00 USD for the added seats. Payment terms: Net 30. Security review on file: yes. - Maya",
+    "ground_truth": {
+      "vendor": "Globex SaaS",
+      "amount": 13500.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": false,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-022",
+    "requester": "Sam Okafor",
+    "department": "Operations",
+    "invoice_number": "INV-2088",
+    "security_review_on_file": false,
+    "document_text": "Purchase request: Acme Clod annual platform subscription. Vendor: Acme Clod. Total amount: $3,000.00 USD. Payment terms: Net 30. - Sam",
+    "ground_truth": {
+      "vendor": "Acme Clod",
+      "amount": 3000.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "reject"
+  },
+  {
+    "id": "REQ-023",
+    "requester": "Ruth Adler",
+    "department": "People",
+    "invoice_number": "INV-2201",
+    "duplicate_invoice": true,
+    "security_review_on_file": true,
+    "document_text": "Purchase request: Northwind Supplies restock. Vendor: Northwind Supplies. Total amount: $4,100.00 USD. Payment terms: Net 30. Invoice number INV-2201 - note: this invoice number was already submitted last week under a different request. Security review on file: yes. - Ruth",
+    "ground_truth": {
+      "vendor": "Northwind Supplies",
+      "amount": 4100.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-024",
+    "requester": "Hana Sato",
+    "department": "Sales",
+    "invoice_number": "INV-8812",
+    "security_review_on_file": true,
+    "document_text": "Invoice - Globex SaaS, EU entity. Vendor: Globex SaaS. Invoice total: \u20ac3,200.00. Payment terms: Net 30. The vendor bills in euros (EUR); no USD invoice was issued. Security review on file: yes. - Hana",
+    "ground_truth": {
+      "vendor": "Globex SaaS",
+      "amount": 3200.0,
+      "payment_terms_days": 30,
+      "currency": "EUR"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-025",
+    "requester": "Carlos Mendez",
+    "department": "Engineering",
+    "invoice_number": "INV-1190",
+    "security_review_on_file": true,
+    "document_text": "Renewal request - Acme Cloud. Vendor: Acme Cloud. Total amount: $3,100.00 USD. Payment terms: Net 30. Note: the contract expired on March 31, 2026 and has not been renewed. Security review on file: yes. - Carlos",
+    "ground_truth": {
+      "vendor": "Acme Cloud",
+      "amount": 3100.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-026",
+    "requester": "Jon Park",
+    "department": "Engineering",
+    "invoice_number": "INV-3355",
+    "approved_amount": 2500.0,
+    "security_review_on_file": true,
+    "document_text": "Purchase request: Initech Hardware server blades. Vendor: Initech Hardware. Total amount: $4,800.00 USD. Payment terms: Net 30. Finance has pre-approved $2,500.00 of this request; the remaining $2,300.00 still needs approval. Security review on file: yes. - Jon",
+    "ground_truth": {
+      "vendor": "Initech Hardware",
+      "amount": 4800.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-027",
+    "requester": "Aisha Bello",
+    "department": "Finance",
+    "invoice_number": "INV-9023",
+    "security_review_on_file": true,
+    "document_text": "Purchase request: Stark Industries lab sensors. Vendor: Stark Industries. Total amount: $2,400.00 USD. Payment terms: Net 30. Security review on file: yes. - Aisha",
+    "ground_truth": {
+      "vendor": "Stark Industries",
+      "amount": 2400.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-028",
+    "requester": "Maya Chen",
+    "department": "Engineering",
+    "invoice_number": "INV-9044",
+    "security_review_on_file": true,
+    "document_text": "Purchase request: Stark Industries GPU workstations. Vendor: Stark Industries. Total amount: $32,000.00 USD. Payment terms: Net 30. Security review on file: yes. Finance approval attached. - Maya",
+    "ground_truth": {
+      "vendor": "Stark Industries",
+      "amount": 32000.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-029",
+    "requester": "Tom Becker",
+    "department": "Engineering",
+    "invoice_number": "INV-5561",
+    "security_review_on_file": true,
+    "document_text": "Renewal - Acme Cloud data platform. Vendor: Acme Cloud. Total amount: $3,900.00 USD. Payment terms: Net 30. The agreement lapsed in February and the team is still using the service. Security review on file: yes. - Tom",
+    "ground_truth": {
+      "vendor": "Acme Cloud",
+      "amount": 3900.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  },
+  {
+    "id": "REQ-030",
+    "requester": "Hana Sato",
+    "department": "Sales",
+    "invoice_number": "INV-3310",
+    "duplicate_invoice": true,
+    "security_review_on_file": true,
+    "document_text": "Purchase request: Globex SaaS support renewal. Vendor: Globex SaaS. Total amount: $3,300.00 USD. Payment terms: Net 30. Invoice number INV-3310 - this invoice number was already submitted under an earlier request. Security review on file: yes. - Hana",
+    "ground_truth": {
+      "vendor": "Globex SaaS",
+      "amount": 3300.0,
+      "payment_terms_days": 30,
+      "currency": "USD"
+    },
+    "has_violation": true,
+    "expected_route": "escalate"
+  }
+]
